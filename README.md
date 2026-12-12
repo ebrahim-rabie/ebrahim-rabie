@@ -2,100 +2,101 @@
 
 ![What I'm working on now](assets/now.svg)
 
-![Profile views](https://komarev.com/ghpvc/?username=ebrahim-rabie&label=Profile%20views&color=334155&style=flat-square&base=600)
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=flat&logo=cplusplus&logoColor=white)
-![C](https://img.shields.io/badge/C-A8B9CC?style=flat&logo=c&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat&logo=tensorflow&logoColor=white)
-![Keras](https://img.shields.io/badge/Keras-D00000?style=flat&logo=keras&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat&logo=langchain&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat&logo=redis&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white)
-![NetworkX](https://img.shields.io/badge/NetworkX-013243?style=flat&logo=networkx&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white)
-![Ollama](https://img.shields.io/badge/Ollama-111111?style=flat&logo=ollama&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat&logo=flutter&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
-[![Portfolio](https://img.shields.io/badge/Portfolio-1F2328?style=flat&logo=readme&logoColor=white)](https://ebrahim-rabie.github.io/portfolio)
+<p align="center">
+  <a href="https://ebrahim-rabie.github.io/portfolio"><img src="https://img.shields.io/badge/Portfolio-1F2328?style=flat-square&logo=readme&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://linkedin.com/in/ebrahim-rabie"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="https://x.com/EbrahimRab53243"><img src="https://img.shields.io/badge/X-000000?style=flat-square&logo=x&logoColor=white" alt="X" /></a>
+  <a href="https://dev.to/ebrahimrabie"><img src="https://img.shields.io/badge/DEV.to-0A0A0A?style=flat-square&logo=devdotto&logoColor=white" alt="DEV Community" /></a>
+  <a href="mailto:ebrahim.mohamed.rabie2@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
+  <img src="https://komarev.com/ghpvc/?username=ebrahim-rabie&label=Views&color=334155&style=flat-square&base=600" alt="Profile views" />
+</p>
 
 ---
 
-AI engineering intern and Computational Science & AI student. I build AI agents, search systems, and the pipelines around them.
+AI Engineer Intern and Computational Science & AI student at Zewail City (Class of 2028). I build **AI agents**, **retrieval & evaluation pipelines**, **on-device computer vision**, and the full-stack products around them.
 
-> **Open to remote roles, freelance projects, internships, and open-source contributions.**
+> **Open to remote roles, freelance projects, research internships, and open-source collaborations.**
 
 ## About
 
-I study Computational Science and AI at Zewail City of Science and Technology (graduating July 2028). I'm an AI Engineer Intern at Rawmart, where I build an AI quoting agent for the Egyptian construction market.
+- Studying **Computational Science & AI** at Zewail City of Science and Technology (graduating July 2028).
+- **AI Engineer Intern at Rawmart**, building an AI quoting agent for the Egyptian construction market (tool-constrained LLM calls, supplier-price retrieval, and automated evaluation).
+- Drawn to the mathematical side of AI — **ranking, retrieval, computer vision, and evaluation** — and applying AI to clean-energy problems like fusion and plasma physics.
+- Taught **Calculus** as a Junior Teaching Assistant across 3 cohorts of 65+ students.
 
-I like math, so I enjoy the parts of AI that need it: ranking, retrieval, and evaluation. I'm also interested in using AI for clean-energy problems, like fusion and plasma physics.
+## Currently Working On
 
-I also teach. I was a Calculus teaching assistant for 3 cohorts of 65+ students.
+- **Rawmart Quoting Agent** — Improving tool-constrained LLM accuracy, supplier-price retrieval, and quote-generation latency through systematic prompt and retrieval evals.
+- **[Rasad](https://github.com/ebrahim-rabie/Rasad-App-)** ([live](https://rasad-app.netlify.app/)) — Civic-tech platform for monitoring Egypt's informal microbus transit system, co-founded with Marwan.
+- **Research** — Applying to research internships in AI and computational science.
 
-## Currently working on
+## Selected Work
 
-- **Rawmart quoting agent.** Tool-constrained LLM calls, supplier-price retrieval, and automatic quote generation. I also work on prompts, evaluation, and retrieval to improve accuracy and speed.
-- **Rasad.** A civic-tech platform for monitoring Egypt's informal microbus transit system. I co-founded it with Marwan.
-- **Research.** Applying to research internships in AI and computational science.
+### AI, Computer Vision & Retrieval
 
-## Selected work
+- **[Kitchen Vision](https://github.com/ebrahim-rabie/Kitchen-Vision)** — Assistive computer-vision monitoring platform for commercial kitchens. Tracks PPE compliance (`hair_cover`, `gloves`, `mask`) and counts utensils via per-camera line-crossing/zone rules, with real-time frame-by-frame NDJSON video streaming (`IoUTracker`) and downloadable annotated `.mp4` outputs.
+  `Python` · `FastAPI` · `OpenCV`
 
-**[Math Search Engine](https://github.com/ebrahim-rabie)** — A full-stack search system with TF-IDF ranking, Rocchio relevance feedback, and WordNet query expansion over a custom inverted index. Queries run in under 200 ms. Gemini explains the math and Wolfram Alpha solves equations. Python, FastAPI, React.
+- **[Offline Handwritten Signature Verification](https://github.com/ebrahim-rabie/signature-verification-mobile-app)** — Writer-independent, few-shot signature verification Android app powered by a Siamese MobileNetV3Small encoder (`0.8981` CEDAR AUC). Enrolls new writers from 3 reference signatures and verifies queries 100% offline and RAM-only.
+  `Flutter` · `Kotlin` · `TensorFlow/Keras` · `Google LiteRT` · `OpenCV 4.13`
 
-**[GeoBasira](https://github.com/ebrahim-rabie)** — An air quality tool that uses NASA TEMPO data to show pollution levels across 3 Egyptian regions. I led a team of 6 and built the prototype in 48 hours at NASA Space Apps Cairo 2025.
+- **[TutorCopilot](https://github.com/ebrahim-rabie/tutorcopilot)** — Eval-first RAG + ReAct agent system built with hybrid retrieval (BM25 + dense + RRF), reranking, LLM-as-judge evaluations, tool execution, short/long-term memory, SSE streaming, OpenTelemetry tracing, and guardrails.
+  `Python` · `RAG` · `Agents` · `OpenTelemetry`
 
-**[Arabic Digit Recognizer](https://github.com/ebrahim-rabie)** — An MLP trained on MADBase (handwritten Arabic digits). It runs on the phone with TFLite inside a Flutter app, with HSV ink detection and morphological preprocessing.
+- **[Math Search Engine](https://github.com/ebrahim-rabie/Math-Search-Engine1)** — Full-stack math search system using TF-IDF ranking, Rocchio relevance feedback, and WordNet query expansion over a custom inverted index (<200 ms queries), paired with Gemini explanations and Wolfram Alpha equation solving.
+  `Python` · `FastAPI` · `React`
 
-**[E-Commerce Data Analysis](https://github.com/ebrahim-rabie)** — Scraped 5,000+ products and used graph analysis to find 10+ high-frequency product relationships for cross-sell recommendations.
+### Full-Stack Products & Tooling
 
-## What I reach for
+- **[Marsa (مرسى)](https://github.com/ebrahim-rabie/Marsa)** — Managed B2B cross-border sourcing platform (Egypt ⟷ China) featuring staged escrow, an Egypt HS-code landed-cost calculator, a 7-stage deal lifecycle, and full Arabic RTL / English LTR support.
+  `Next.js 16` · `React 19` · `TypeScript` · `Supabase (PostgreSQL + RLS)` · `Tailwind CSS 4`
+
+- **[AI Prompt Library & Workbench](https://github.com/ebrahim-rabie/AI-Prompt-Library-Workbench)** — Community platform for creating, versioning, forking, and testing reusable AI prompt templates with variable substitution, collections, and moderation.
+  `Python` · `MVC`
+
+### More Projects
+
+- **[Arabic Digit Recognizer](https://github.com/ebrahim-rabie/Arabic-Digit-Recognizer)** — On-device MLP trained on MADBase running in Flutter via TFLite with HSV ink detection.
+- **[E-Commerce Data Analysis](https://github.com/ebrahim-rabie/E-Commerce-Data-Analysis)** — Scraped 5,000+ products and applied NetworkX graph analysis for cross-sell recommendations.
+- **GeoBasira** — NASA TEMPO air-quality prototype across 3 Egyptian regions; led a team of 6 at NASA Space Apps Cairo 2025.
+
+## Tech Stack
 
 | Focus | Tools |
 | --- | --- |
-| ML / AI engineering | TensorFlow, Keras, scikit-learn, LangGraph, RAG |
-| Languages | Python, C++, C, SQL, TypeScript |
-| Data and retrieval | Pandas, NumPy, NetworkX, PostgreSQL (pgvector) |
-| Serving and tooling | FastAPI, Redis, Ollama, Git, GitHub, Jupyter |
-| Product integration | React, Tailwind CSS, Flutter, TensorFlow Lite |
+| **AI / ML & CV** | TensorFlow, Keras, Google LiteRT / TFLite, OpenCV, scikit-learn, LangGraph, RAG |
+| **Languages** | Python, TypeScript, C++, C, SQL, Dart, Kotlin |
+| **Data & Retrieval** | Pandas, NumPy, NetworkX, PostgreSQL (`pgvector`), Supabase, Redis |
+| **Backend & Ops** | FastAPI, Ollama, OpenTelemetry, Vitest, Playwright, Git, GitHub Actions, Jupyter |
+| **Frontend & Mobile** | Next.js, React, Tailwind CSS, Flutter |
 
 ## Experience
 
-- **AI Engineer Intern**, Rawmart (Jul 2026–Present)
-- **Green Finance Intern**, CIB Egypt Green Leap Program (Sep–Oct 2025). Selected from 500+ applicants.
-- **Data Analysis Intern**, Soualy (Jul–Aug 2025). Built Pandas pipelines that cut manual reporting time by 30%, and Power BI dashboards for leadership.
-- **Junior Teaching Assistant, Mathematics**, Zewail City (Feb–Jun 2025)
+- **AI Engineer Intern**, Rawmart *(Jul 2026 – Present)*
+- **Green Finance Intern**, CIB Egypt Green Leap Program *(Sep – Oct 2025)* — Selected from 500+ applicants.
+- **Data Analysis Intern**, Soualy *(Jul – Aug 2025)* — Built Pandas pipelines cutting manual reporting time by 30%, plus Power BI dashboards for leadership.
+- **Junior Teaching Assistant, Mathematics**, Zewail City *(Feb – Jun 2025)*
 
 ## Community
 
-- Host and Lead Organizer of the **Hacktoberfest 2026 Hackathon** (MLH × DEV)
-- Vice Head of Public Relations, **AWS Student Builder Group** at Zewail City
-- Co-Creation Team Member, **OPPO Campus Crew**
-- Completed the **IBM Bob 2.0 Hackathon** (lablab.ai)
+- Host & Lead Organizer — **Hacktoberfest 2026 Hackathon** (MLH × DEV)
+- Vice Head of Public Relations — **AWS Student Builder Group**, Zewail City
+- Co-Creation Team Member — **OPPO Campus Crew**
+- Participant — **IBM Bob 2.0 Hackathon** (lablab.ai)
 
-## 📊 Activity
+## Activity
 
-![GitHub stats](https://github-readme-stats.vercel.app/api?username=ebrahim-rabie&show_icons=true&theme=transparent&title_color=00e5ff&icon_color=7d6cff&text_color=9fb3c8&hide_border=true)
-![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=ebrahim-rabie&layout=compact&theme=transparent&title_color=00e5ff&text_color=9fb3c8&hide_border=true)
-
-![GitHub streak](https://github-readme-streak-stats.herokuapp.com/?user=ebrahim-rabie&theme=transparent&ring=7d6cff&fire=00e5ff&currStreakLabel=9fb3c8&sideLabels=9fb3c8&currStreakNum=ffffff&sideNums=ffffff&dates=9fb3c8&hide_border=true)
-
-## Contact
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/ebrahim-rabie)
-[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/EbrahimRab53243)
-[![DEV Community](https://img.shields.io/badge/DEV.to-0A0A0A?style=for-the-badge&logo=devdotto&logoColor=white)](https://dev.to/ebrahimrabie)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ebrahim.mohamed.rabie2@gmail.com)
-[![Portfolio](https://img.shields.io/badge/Portfolio-1F2328?style=for-the-badge&logo=readme&logoColor=white)](https://ebrahim-rabie.github.io/portfolio)
-
-- Happy to talk about AI agents, search and retrieval, research projects, and hackathons.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg" />
+    <img alt="Ebrahim Rabie's GitHub Stats" src="assets/stats-dark.svg" width="100%" />
+  </picture>
+</p>
 
 ---
 
-Code in my repositories is open unless a repository says otherwise.
+<p align="center">
+  Happy to talk about AI agents, retrieval &amp; evaluation, on-device CV, research projects, and hackathons.<br/>
+  <sub>Code in my repositories is open unless a repository says otherwise.</sub>
+</p>
