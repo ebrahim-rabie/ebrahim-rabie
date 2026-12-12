@@ -52,6 +52,15 @@ query($login: String!) {
       totalCount
       nodes {
         stargazerCount
+        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+          edges {
+            size
+            node {
+              name
+              color
+            }
+          }
+        }
       }
     }
     pullRequests(first: 1) {
@@ -478,6 +487,171 @@ def render_svg(
 """
 
 
+EXCLUDED_LANGUAGES = {"Jupyter Notebook"}
+
+LANG_COLOR_OVERRIDES = {
+    "Python": "#00e5ff",
+    "TypeScript": "#7d6cff",
+    "Dart": "#38bdf8",
+    "HTML": "#fb7185",
+    "JavaScript": "#fbbf24",
+    "C++": "#f472b6",
+    "Kotlin": "#a78bfa",
+    "PLpgSQL": "#34d399",
+    "CSS": "#818cf8",
+}
+
+LANG_COLOR_OVERRIDES_LIGHT = {
+    "Python": "#0891b2",
+    "TypeScript": "#6d28d9",
+    "Dart": "#0284c7",
+    "HTML": "#e11d48",
+    "JavaScript": "#d97706",
+    "C++": "#db2777",
+    "Kotlin": "#7c3aed",
+    "PLpgSQL": "#059669",
+    "CSS": "#4f46e5",
+}
+
+ENGINEERING_FOCUS = [
+    ("AI Agents, RAG & Evaluation", 0.94),
+    ("Computer Vision & On-Device ML", 0.88),
+    ("Full-Stack Web & Mobile Apps", 0.84),
+    ("Search, Ranking & Data Pipelines", 0.80),
+]
+
+
+def compute_top_languages(user: dict[str, Any], max_items: int = 5) -> list[tuple[str, float, str]]:
+    """Aggregate source code bytes across non-fork repos and return top languages."""
+    totals: dict[str, int] = {}
+    colors: dict[str, str] = {}
+    for repo in user.get("repositories", {}).get("nodes", []):
+        for edge in repo.get("languages", {}).get("edges", []):
+            name = edge["node"]["name"]
+            if name in EXCLUDED_LANGUAGES:
+                continue
+            size = int(edge["size"])
+            if size <= 0:
+                continue
+            totals[name] = totals.get(name, 0) + size
+            if name not in colors:
+                colors[name] = edge["node"].get("color") or "#64748b"
+
+    grand_total = sum(totals.values())
+    if grand_total <= 0:
+        return [("Python", 100.0, "#00e5ff")]
+
+    sorted_langs = sorted(totals.items(), key=lambda item: item[1], reverse=True)
+    top = sorted_langs[:max_items]
+    other_bytes = sum(size for _, size in sorted_langs[max_items:])
+
+    result: list[tuple[str, float, str]] = [
+        (name, (size / grand_total) * 100.0, colors[name]) for name, size in top
+    ]
+    if other_bytes > 0:
+        other_pct = (other_bytes / grand_total) * 100.0
+        result.append(("SQL · C++ · Kotlin+", other_pct, "#34d399"))
+    return result
+
+
+def render_langs_svg(user: dict[str, Any], theme_name: str) -> str:
+    """Render the companion 900x210 Top Languages & Engineering Focus SVG card."""
+    t = THEMES[theme_name]
+    color_map = LANG_COLOR_OVERRIDES if theme_name == "dark" else LANG_COLOR_OVERRIDES_LIGHT
+    other_color = "#34d399" if theme_name == "dark" else "#059669"
+    pill_bg = "#16202e" if theme_name == "dark" else "#eef2ff"
+    pill_text = "#7dd3fc" if theme_name == "dark" else "#4338ca"
+
+    langs = compute_top_languages(user, max_items=5)
+    styled_langs = [
+        (name, pct, other_color if "·" in name else color_map.get(name, fallback))
+        for name, pct, fallback in langs
+    ]
+
+    # Segmented horizontal bar at x=40, y=68, width=430, height=11
+    bar_x = 40.0
+    bar_w = 430.0
+    cursor = bar_x
+    bar_segments: list[str] = []
+    for idx, (_, pct, color) in enumerate(styled_langs):
+        seg_w = (bar_w - (cursor - bar_x)) if idx == len(styled_langs) - 1 else (bar_w * pct / 100.0)
+        bar_segments.append(
+            f'    <rect x="{cursor:.2f}" y="68" width="{max(seg_w, 2.0):.2f}" height="11" fill="{color}"/>'
+        )
+        cursor += seg_w
+    bar_svg = "\n".join(bar_segments)
+
+    # 2-column x 3-row legend
+    legend_parts: list[str] = []
+    for idx, (name, pct, color) in enumerate(styled_langs[:6]):
+        col = idx % 2
+        row = idx // 2
+        lx = 40 + col * 224
+        ly = 110 + row * 30
+        legend_parts.append(
+            f'  <circle cx="{lx + 5}" cy="{ly - 4}" r="4.5" fill="{color}"/>\n'
+            f'  <text x="{lx + 18}" y="{ly}" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" '
+            f'font-size="13" font-weight="500" fill="{t["text"]}">{html.escape(name)}</text>\n'
+            f'  <text x="{lx + 206}" y="{ly}" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" '
+            f'font-size="12.5" font-weight="700" fill="{t["value"]}">{pct:.1f}%</text>'
+        )
+    legend_svg = "\n".join(legend_parts)
+
+    # Right column: Core Engineering Focus bars
+    focus_parts: list[str] = []
+    track_x = 532
+    track_w = 328
+    for idx, (label, ratio) in enumerate(ENGINEERING_FOCUS):
+        fy = 76 + idx * 34
+        fill_w = track_w * ratio
+        focus_parts.append(
+            f'  <text x="{track_x}" y="{fy}" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" '
+            f'font-size="12.5" font-weight="600" fill="{t["text"]}">{html.escape(label)}</text>\n'
+            f'  <rect x="{track_x}" y="{fy + 8}" width="{track_w}" height="6" rx="3" fill="{t["ring_track"]}"/>\n'
+            f'  <rect x="{track_x}" y="{fy + 8}" width="{fill_w:.1f}" height="6" rx="3" fill="url(#langs-accent-{theme_name})"/>'
+        )
+    focus_svg = "\n".join(focus_parts)
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 210" width="900" height="210" role="img" aria-label="Most Used Languages and Engineering Focus">
+  <defs>
+    <linearGradient id="langs-bg-{theme_name}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="{t['bg_start']}"/>
+      <stop offset="0.55" stop-color="{t['bg_mid']}"/>
+      <stop offset="1" stop-color="{t['bg_end']}"/>
+    </linearGradient>
+    <linearGradient id="langs-accent-{theme_name}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="{t['accent_start']}"/>
+      <stop offset="1" stop-color="{t['accent_end']}"/>
+    </linearGradient>
+    <clipPath id="lang-bar-clip-{theme_name}">
+      <rect x="40" y="68" width="430" height="11" rx="5.5"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="0.5" y="0.5" width="899" height="209" rx="16" fill="url(#langs-bg-{theme_name})" stroke="{t['border']}"/>
+
+  <!-- Left Column: Most Used Languages -->
+  <text x="40" y="46" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="{t['title']}">Most Used Languages</text>
+  <rect x="374" y="30" width="96" height="20" rx="10" fill="{pill_bg}"/>
+  <text x="422" y="43.5" text-anchor="middle" font-family="Consolas, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="{pill_text}">live · code</text>
+
+  <g clip-path="url(#lang-bar-clip-{theme_name})">
+{bar_svg}
+  </g>
+
+{legend_svg}
+
+  <!-- Vertical Divider -->
+  <line x1="502" y1="30" x2="502" y2="180" stroke="{t['divider']}" stroke-width="1"/>
+
+  <!-- Right Column: Engineering Focus -->
+  <text x="532" y="46" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="{t['title']}">Engineering Focus</text>
+{focus_svg}
+</svg>
+"""
+
+
 def main() -> int:
     username = os.environ.get("GITHUB_USERNAME", "ebrahim-rabie").strip()
     token = resolve_token()
@@ -490,10 +664,15 @@ def main() -> int:
     avatar_uri = fetch_avatar_data_uri(user.get("avatarUrl", ""))
 
     for theme_name in ("dark", "light"):
-        svg = render_svg(user, avatar_uri, theme_name)
-        out_path = assets_dir / f"stats-{theme_name}.svg"
-        out_path.write_text(svg, encoding="utf-8")
-        print(f"Wrote {out_path} ({len(svg):,} bytes)")
+        stats_svg = render_svg(user, avatar_uri, theme_name)
+        stats_path = assets_dir / f"stats-{theme_name}.svg"
+        stats_path.write_text(stats_svg, encoding="utf-8")
+        print(f"Wrote {stats_path} ({len(stats_svg):,} bytes)")
+
+        langs_svg = render_langs_svg(user, theme_name)
+        langs_path = assets_dir / f"langs-{theme_name}.svg"
+        langs_path.write_text(langs_svg, encoding="utf-8")
+        print(f"Wrote {langs_path} ({len(langs_svg):,} bytes)")
 
     return 0
 
