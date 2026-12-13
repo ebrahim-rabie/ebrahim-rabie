@@ -23,32 +23,32 @@
   <text x="422" y="43.5" text-anchor="middle" font-family="Consolas, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#7dd3fc">live · code</text>
 
   <g clip-path="url(#lang-bar-clip-dark)">
-    <rect x="40.00" y="68" width="128.66" height="11" fill="#00e5ff"/>
-    <rect x="168.66" y="68" width="108.92" height="11" fill="#7d6cff"/>
-    <rect x="277.58" y="68" width="63.13" height="11" fill="#38bdf8"/>
-    <rect x="340.71" y="68" width="59.50" height="11" fill="#fb7185"/>
-    <rect x="400.21" y="68" width="39.86" height="11" fill="#fbbf24"/>
-    <rect x="440.07" y="68" width="29.93" height="11" fill="#34d399"/>
+    <rect x="40.00" y="68" width="130.44" height="11" fill="#00e5ff"/>
+    <rect x="170.44" y="68" width="108.28" height="11" fill="#7d6cff"/>
+    <rect x="278.72" y="68" width="62.76" height="11" fill="#38bdf8"/>
+    <rect x="341.47" y="68" width="59.15" height="11" fill="#fb7185"/>
+    <rect x="400.62" y="68" width="39.63" height="11" fill="#fbbf24"/>
+    <rect x="440.25" y="68" width="29.75" height="11" fill="#34d399"/>
   </g>
 
   <circle cx="45" cy="106" r="4.5" fill="#00e5ff"/>
   <text x="58" y="110" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#c9d1d9">Python</text>
-  <text x="246" y="110" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">29.9%</text>
+  <text x="246" y="110" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">30.3%</text>
   <circle cx="269" cy="106" r="4.5" fill="#7d6cff"/>
   <text x="282" y="110" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#c9d1d9">TypeScript</text>
-  <text x="470" y="110" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">25.3%</text>
+  <text x="470" y="110" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">25.2%</text>
   <circle cx="45" cy="136" r="4.5" fill="#38bdf8"/>
   <text x="58" y="140" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#c9d1d9">Dart</text>
-  <text x="246" y="140" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">14.7%</text>
+  <text x="246" y="140" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">14.6%</text>
   <circle cx="269" cy="136" r="4.5" fill="#fb7185"/>
   <text x="282" y="140" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#c9d1d9">HTML</text>
   <text x="470" y="140" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">13.8%</text>
   <circle cx="45" cy="166" r="4.5" fill="#fbbf24"/>
   <text x="58" y="170" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#c9d1d9">JavaScript</text>
-  <text x="246" y="170" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">9.3%</text>
+  <text x="246" y="170" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">9.2%</text>
   <circle cx="269" cy="166" r="4.5" fill="#34d399"/>
   <text x="282" y="170" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#c9d1d9">SQL · C++ · Kotlin+</text>
-  <text x="470" y="170" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">7.0%</text>
+  <text x="470" y="170" text-anchor="end" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">6.9%</text>
 
   <!-- Vertical Divider -->
   <line x1="502" y1="30" x2="502" y2="180" stroke="#26303d" stroke-width="1"/>
