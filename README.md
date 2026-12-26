@@ -30,7 +30,7 @@
 ---
 
 <p align="center">
-  <strong>AI Engineer Intern &amp; Computational Science and AI Student at Zewail City (Class of 2028)</strong><br/>
+  <strong>AI &amp; Software Engineer &amp; Computational Science and AI Student at Zewail City (Class of 2028)</strong><br/>
   Building <strong>AI agents</strong>, <strong>eval-driven retrieval pipelines</strong>, <strong>on-device computer vision</strong>, and full-stack products around them.
 </p>
 
@@ -44,7 +44,7 @@
       <h3>About Me</h3>
       <ul>
         <li><strong>Education:</strong> Computational Science &amp; AI at Zewail City of Science and Technology <em>(Jul 2028)</em>.</li>
-        <li><strong>Day-to-day:</strong> AI Engineer Intern at <strong>Rawmart</strong>, building an AI quoting agent for Egypt's construction market.</li>
+        <li><strong>Production AI:</strong> Ex-AI Engineer Intern at <strong>Rawmart</strong> — shipped the live <a href="https://mp.rawmartapp.com/en/ai">AI Quote Assistant</a> (<strong>574 live interactions</strong>, <strong>158 active users</strong>, <strong>11,000+ SKUs</strong> on LangGraph, AWS Bedrock &amp; Pinecone).</li>
         <li><strong>Interests:</strong> Mathematical foundations of AI — ranking, retrieval, computer vision, evaluation — plus AI for clean energy (fusion &amp; plasma physics).</li>
         <li><strong>Teaching:</strong> Former Calculus Junior TA across <strong>3 cohorts (65+ students)</strong>.</li>
       </ul>
@@ -52,7 +52,7 @@
     <td width="50%" valign="top">
       <h3>Currently Building</h3>
       <ul>
-        <li><strong>Rawmart Quoting Agent</strong> — Tool-constrained LLM calls, supplier-price retrieval, and automated prompt/retrieval evals for higher accuracy and lower latency.</li>
+        <li><strong><a href="https://github.com/ebrahim-rabie/Marsa">Marsa</a></strong> (<a href="https://marsa-green.vercel.app">live</a>) — Managed B2B Egypt ⟷ China sourcing &amp; staged escrow platform (Next.js 16, TypeScript, Supabase RLS, Paymob, 41 Vitest + Playwright E2E tests).</li>
         <li><strong><a href="https://github.com/ebrahim-rabie/Rasad-App-">Rasad</a></strong> (<a href="https://rasad-app.netlify.app/">live</a>) — Civic-tech platform for monitoring Egypt's informal microbus transit system, co-founded with Marwan.</li>
         <li><strong>Research Applications</strong> — Applying to AI &amp; computational science research internships.</li>
       </ul>
